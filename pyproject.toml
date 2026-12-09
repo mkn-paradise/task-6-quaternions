@@ -1,0 +1,21 @@
+[project]
+name = "task-6-quaternions"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "AKAbethename",email = "crazybobov5@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{ include = "quaternion_task" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.2.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
