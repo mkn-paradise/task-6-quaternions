@@ -15,6 +15,7 @@ class Quaternion:
             )
        
         self.w, self.x, self.y, self.z = w, x, y, z
+        self._inverse = None
 
     def __add__(self, other):
         return Quaternion(self.w + other.w, self.x + other.x, self.y + other.y, self.z + other.z)
@@ -49,13 +50,15 @@ class Quaternion:
 
     def inverse(self):
         '''
-        Получение вектора, обратного self (self^-1 = ~self / |self|), ~self -- сопряженный к self
+        Получение вектора, обратного self (self^-1 = ~self / |self|^2), ~self -- сопряженный к self
         '''
-        n2 = self.w**2 + self.x**2 + self.y**2 + self.z**2
-        if abs(n2 - 0) < 1e-12:
-            raise ZeroDivisionError("Нельзя обратить кватернион нулевой нормы")
-        conj = self.conjugate()
-        return Quaternion(conj.w / n2, conj.x / n2, conj.y / n2, conj.z / n2)
+        if self._inverse is None:
+            n2 = self.w**2 + self.x**2 + self.y**2 + self.z**2
+            if abs(n2 - 0) < 1e-12:
+                raise ZeroDivisionError("Нельзя обратить кватернион нулевой нормы")
+            conj = self.conjugate()
+            self._inverse = Quaternion(conj.w / n2, conj.x / n2, conj.y / n2, conj.z / n2)
+        return self._inverse
 
     @classmethod
     def from_axis_angle(cls, axis, angle):
